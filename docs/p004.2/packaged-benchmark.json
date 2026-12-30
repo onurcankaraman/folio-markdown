@@ -1,0 +1,165 @@
+{
+  "platform": "darwin",
+  "release": "27.2.0",
+  "arch": "arm64",
+  "cpu": "Apple M4",
+  "ram": 25769803776,
+  "node": "24.22.0",
+  "sqlite": "3.53.4",
+  "cache": "warm OS, new connection after seed",
+  "pageSize": 100,
+  "results": [
+    {
+      "n": 1000,
+      "counts": [
+        {
+          "kind": "knowledge",
+          "records": 1000
+        },
+        {
+          "kind": "relation",
+          "records": 5000
+        }
+      ],
+      "revisions": 6200,
+      "fixtureEvents": 2,
+      "eventFixtureMs": 1.2550830000000133,
+      "batchSize": 6104,
+      "startupMs": 6.916958000000001,
+      "seedMs": 187.743709,
+      "reopenMs": 45.487708999999995,
+      "integrity": {
+        "version": 3,
+        "integrity": "ok",
+        "foreignKeys": 1,
+        "journal": "delete",
+        "synchronous": 2,
+        "generation": 1,
+        "checked": 6100
+      },
+      "integrityMs": 168.373542,
+      "exact": {
+        "n": 200,
+        "p50": 0.07358299999998508,
+        "p95": 0.1014589999999771,
+        "max": 0.3907090000000153,
+        "errors": 0
+      },
+      "neighbors": {
+        "n": 200,
+        "p50": 4.0461669999999685,
+        "p95": 4.504125000000045,
+        "max": 5.245375000000024,
+        "errors": 0
+      },
+      "smallCommit": {
+        "n": 100,
+        "p50": 0.4610410000000229,
+        "p95": 0.5881249999999909,
+        "max": 1.3071250000000418,
+        "errors": 0
+      },
+      "plans": {
+        "exact": [
+          "SEARCH revisions USING INDEX sqlite_autoindex_revisions_1 (kind=? AND id=? AND rev=?)"
+        ],
+        "predecessor": [
+          "SEARCH revisions USING INDEX successor (kind=? AND id=? AND previous=?)"
+        ],
+        "outgoing": [
+          "SEARCH e USING INDEX neighbor (target_kind=? AND ref=?)",
+          "SEARCH r USING INDEX sqlite_autoindex_revisions_1 (kind=? AND id=? AND rev=?)",
+          "SEARCH t USING INDEX sqlite_autoindex_types_1 (id=?)",
+          "USE TEMP B-TREE FOR DISTINCT"
+        ],
+        "incoming": [
+          "SEARCH e USING INDEX neighbor (target_kind=? AND ref=?)",
+          "SEARCH r USING INDEX sqlite_autoindex_revisions_1 (kind=? AND id=? AND rev=?)",
+          "SEARCH t USING INDEX sqlite_autoindex_types_1 (id=?)",
+          "USE TEMP B-TREE FOR DISTINCT"
+        ]
+      },
+      "dbBytes": 8400896,
+      "journalBytes": 116232,
+      "afterCommitJournal": false,
+      "rssBytes": 127729664,
+      "maxRSSKiB": 124736
+    },
+    {
+      "n": 10000,
+      "counts": [
+        {
+          "kind": "knowledge",
+          "records": 10000
+        },
+        {
+          "kind": "relation",
+          "records": 50000
+        }
+      ],
+      "revisions": 61100,
+      "fixtureEvents": 2,
+      "eventFixtureMs": 0.45691699999952107,
+      "batchSize": 61004,
+      "startupMs": 4.031582999999955,
+      "seedMs": 1694.753333,
+      "reopenMs": 473.13229100000035,
+      "integrity": {
+        "version": 3,
+        "integrity": "ok",
+        "foreignKeys": 1,
+        "journal": "delete",
+        "synchronous": 2,
+        "generation": 1,
+        "checked": 61000
+      },
+      "integrityMs": 1712.5030000000006,
+      "exact": {
+        "n": 200,
+        "p50": 0.07716699999946286,
+        "p95": 0.09845899999982066,
+        "max": 0.29670900000019174,
+        "errors": 0
+      },
+      "neighbors": {
+        "n": 200,
+        "p50": 27.773167000000285,
+        "p95": 31.22108399999979,
+        "max": 32.937042000001384,
+        "errors": 0
+      },
+      "smallCommit": {
+        "n": 100,
+        "p50": 0.5102910000005068,
+        "p95": 0.6968340000003082,
+        "max": 1.4144590000014432,
+        "errors": 0
+      },
+      "plans": {
+        "exact": [
+          "SEARCH revisions USING INDEX sqlite_autoindex_revisions_1 (kind=? AND id=? AND rev=?)"
+        ],
+        "predecessor": [
+          "SEARCH revisions USING INDEX successor (kind=? AND id=? AND previous=?)"
+        ],
+        "outgoing": [
+          "SEARCH e USING INDEX neighbor (target_kind=? AND ref=?)",
+          "SEARCH r USING INDEX sqlite_autoindex_revisions_1 (kind=? AND id=? AND rev=?)",
+          "SEARCH t USING INDEX sqlite_autoindex_types_1 (id=?)",
+          "USE TEMP B-TREE FOR DISTINCT"
+        ],
+        "incoming": [
+          "SEARCH e USING INDEX neighbor (target_kind=? AND ref=?)",
+          "SEARCH r USING INDEX sqlite_autoindex_revisions_1 (kind=? AND id=? AND rev=?)",
+          "SEARCH t USING INDEX sqlite_autoindex_types_1 (id=?)",
+          "USE TEMP B-TREE FOR DISTINCT"
+        ]
+      },
+      "dbBytes": 82632704,
+      "journalBytes": 116272,
+      "afterCommitJournal": false,
+      "rssBytes": 237273088,
+      "maxRSSKiB": 232288
+    }
+  ]
+}

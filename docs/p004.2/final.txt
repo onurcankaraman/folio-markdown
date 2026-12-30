@@ -1,0 +1,294 @@
+unit
+
+> folio-markdown@1.0.0 test
+> vitest run
+
+
+ RUN  v5.0.5 <workspace>
+
+
+ Test Files  10 passed (10)
+      Tests  194 passed (194)
+   Start at  03:07:47
+   Duration  1.67s (tests 72%, import 22%, transform 5%, worker 1%)
+
+
+build
+
+> folio-markdown@1.0.0 build
+> tsc --noEmit && vite build --logLevel warn && npm run build:main
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 1500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/MathDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/DiagramDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+
+> folio-markdown@1.0.0 build:main
+> tsc -p tsconfig.electron.json
+
+
+e2e
+
+> folio-markdown@1.0.0 test:e2e
+> npm run build && playwright test
+
+
+> folio-markdown@1.0.0 build
+> tsc --noEmit && vite build --logLevel warn && npm run build:main
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 1500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/MathDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/DiagramDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+
+> folio-markdown@1.0.0 build:main
+> tsc -p tsconfig.electron.json
+
+[WebServer] (node:18284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 21 tests using 3 workers
+
+(node:18292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/zoom.spec.ts:8:1 › paper zoom scales the complete sheet without reflow or changing text size settings (878ms)
+  ✓   2 tests/e2e/app.spec.ts:4:1 › opens, edits visually, and preserves unrelated Markdown source (1.4s)
+  ✓   3 tests/e2e/desktop.spec.ts:7:1 › native desktop opens real files, saves atomically and rejects stale writes (1.5s)
+  ✓   4 tests/e2e/zoom.spec.ts:33:1 › trackpad pinch keeps the paper point under the pointer and native two-axis pan works (665ms)
+  ✓   6 tests/e2e/zoom.spec.ts:89:1 › fit follows viewport changes and zoom shortcuts have limits (788ms)
+  ✓   5 tests/e2e/app.spec.ts:21:1 › creates a table and a formula without syntax (1.1s)
+  ✓   7 tests/e2e/zoom.spec.ts:130:1 › zoomed visual editing preserves text and source mode disables paper controls (923ms)
+  ✓   8 tests/e2e/app.spec.ts:45:1 › all sixteen generated diagrams parse and render (1.0s)
+  ✓   9 tests/e2e/app.spec.ts:73:1 › diagram workshop creates, modifies, and reopens a visual diagram (767ms)
+  ✓  10 tests/e2e/app.spec.ts:96:1 › unsafe HTML never runs and remote images do not load (588ms)
+  ✓  11 tests/e2e/app.spec.ts:112:1 › captures light and dark desktop layouts (757ms)
+  ✓  12 tests/e2e/app.spec.ts:131:1 › switches interface language without translating document content (523ms)
+  ✓  13 tests/e2e/app.spec.ts:143:1 › searches and replaces with a bounded worker (771ms)
+  ✓  14 tests/e2e/app.spec.ts:154:1 › undo survives switching between source and visual views (739ms)
+  ✓  15 tests/e2e/app.spec.ts:168:1 › exports actual document HTML with offline fonts and rendered diagram labels (919ms)
+  ✓  16 tests/e2e/app.spec.ts:191:1 › terminates pathological regex without blocking the app (955ms)
+  ✓  17 tests/e2e/app.spec.ts:207:1 › renders collapsible Markdown and edits its body visually (854ms)
+  ✓  18 tests/e2e/app.spec.ts:230:1 › previewing an external Mermaid dialect never drops its comments (733ms)
+  ✓  19 tests/e2e/app.spec.ts:252:1 › matrix controls and standalone formula exports work without network fonts (1.1s)
+  ✓  20 tests/e2e/app.spec.ts:312:1 › formula renderer intersection supports the documented structural inventory (1.3s)
+  ✓  21 tests/e2e/app.spec.ts:352:1 › settings import validates first and applies only after preview (578ms)
+
+  21 passed (14.8s)
+
+verbose
+
+ RUN  v5.0.5 <workspace>
+
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T01 keeps Markdown and its revision separate from the decision 6ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T02 preserves a single conditional requirement 1ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T03 retains repeated evidence without upgrading verification 0ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T04 retains opposite decisions 0ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T05 retains opposite decisions 1ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T06 distinguishes origins without assuming verification 1ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T07 leaves missing facts unknown 2ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T08 round trips distinct times, review states and evidence roles 2ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T09 preserves custom kinds 0ms
+ ✓ tests/knowledge.test.ts > P001-T11 local knowledge core > P001-T10 rejects missing claims, invalid addresses and silent field loss 2ms
+ ✓ tests/files.test.ts > safe file persistence > atomically saves and rejects external edits without touching disk 27ms
+ ✓ tests/files.test.ts > safe file persistence > does not rewrite unchanged content 3ms
+ ✓ tests/files.test.ts > safe file persistence > rejects invalid UTF-8 instead of replacing characters 1ms
+ ✓ tests/files.test.ts > safe file persistence > rejects deleted baseline targets 1ms
+ ✓ tests/files.test.ts > safe file persistence > contains path traversal 0ms
+ ✓ tests/files.test.ts > safe file persistence > decodes link paths and keeps a literal percent sign 0ms
+ ✓ tests/files.test.ts > safe file persistence > preserves UTF-16 BOM during a no-op save 2ms
+ ✓ tests/files.test.ts > markdown folder tree > lists only markdown files and folders that lead to markdown 20ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T01 reads existing unit JSON without relation fields 11ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T02 preserves direction, identities and scope 16ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T03 finds symmetric assertions once each without reordering endpoints 1ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T04 retains raw relation evidence independently of verified units 1ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T05 requires explicit verification and supporting evidence 0ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T06 preserves provenance, dates, review and conditions without scoring 1ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T07 requires every scope pair and shares P001 time precision rules 1ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T08 transports custom definitions and uses explicit direction only 1ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T09 protects the catalog and rejects unresolved types 1ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T10 rejects malformed input at all boundaries 1ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T11 compares typed identities and rejects duplicates before filtering 2ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T12 filters independently in stable input order without mutation 3ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T13 retains opposing assertions on the same pair 0ms
+ ✓ tests/relations.test.ts > P002-T15 local relations > P002-T14 performs no closure, merging or lifecycle updates 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T01 preserves raw historical and rejected records 10ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T02 distinguishes rejected active and undated legacy 40ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T03 compares inclusive days and offset instants independently of local time 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T04 rejects invalid cuts and does not assume open starts or mixed precision 6ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T05 separates effective and learned time 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T06 retains correction, decision and measurement independently 4ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T07 rejects duplicate revisions, gaps, cycles and forks in either order 3ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T08 binds observations to exact revision and distinguishes access failures 10ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T09 preserves partial support and never promotes questions 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T10 never interprets archive or future observation as current or revocation 0ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T11 requires equal unambiguous scopes and revision-bound conditions 13ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T12 blocks proposed, unapproved, rejected and unsupported supersession 10ms
+ ✓ tests/merge-assets.test.ts > three-way merge > merges nonoverlapping edits 1ms
+ ✓ tests/merge-assets.test.ts > three-way merge > exposes a real conflict instead of silently choosing a side 1ms
+ ✓ tests/merge-assets.test.ts > asset relocation > copies assets, adjusts links, and preserves the original document 48ms
+ ✓ tests/merge-assets.test.ts > asset relocation > keeps links with a literal percent sign instead of failing 6ms
+ ✓ tests/core.test.ts > source preservation > treats a Markdown details section as one lossless editable block 18ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 0 byte-for-byte 2ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 1 byte-for-byte 5ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 2 byte-for-byte 3ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 3 byte-for-byte 3ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 4 byte-for-byte 1ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 5 byte-for-byte 1ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 6 byte-for-byte 1ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 7 byte-for-byte 1ms
+ ✓ tests/core.test.ts > source preservation > preserves unchanged fixture 8 byte-for-byte 1ms
+ ✓ tests/core.test.ts > source preservation > changes one block without rewriting comments or other syntax 3ms
+ ✓ tests/core.test.ts > source preservation > escapes newly inserted table pipes 3ms
+ ✓ tests/core.test.ts > source preservation > creates deterministic duplicate heading anchors 3ms
+ ✓ tests/core.test.ts > diagram model round trips > flowchart 3ms
+ ✓ tests/core.test.ts > diagram model round trips > sequenceDiagram 0ms
+ ✓ tests/core.test.ts > diagram model round trips > classDiagram 0ms
+ ✓ tests/core.test.ts > diagram model round trips > erDiagram 0ms
+ ✓ tests/core.test.ts > diagram model round trips > stateDiagram-v2 0ms
+ ✓ tests/core.test.ts > diagram model round trips > gantt 0ms
+ ✓ tests/core.test.ts > diagram model round trips > timeline 0ms
+ ✓ tests/core.test.ts > diagram model round trips > mindmap 0ms
+ ✓ tests/core.test.ts > diagram model round trips > pie 0ms
+ ✓ tests/core.test.ts > diagram model round trips > journey 0ms
+ ✓ tests/core.test.ts > diagram model round trips > gitGraph 1ms
+ ✓ tests/core.test.ts > diagram model round trips > quadrantChart 1ms
+ ✓ tests/core.test.ts > diagram model round trips > xychart-beta 0ms
+ ✓ tests/core.test.ts > diagram model round trips > sankey-beta 0ms
+ ✓ tests/core.test.ts > diagram model round trips > requirementDiagram 1ms
+ ✓ tests/core.test.ts > diagram model round trips > kanban 0ms
+ ✓ tests/core.test.ts > diagram model round trips > preserves an unknown dialect instead of pretending visual support 0ms
+ ✓ tests/core.test.ts > diagram model round trips > detects cyclic sankey data 0ms
+ ✓ tests/core.test.ts > diagram model round trips > detects mindmap loops 0ms
+ ✓ tests/core.test.ts > tabular interchange > reads quoted fields and multiline cells 0ms
+ ✓ tests/core.test.ts > tabular interchange > round trips TSV 1ms
+ ✓ tests/core.test.ts > tabular interchange > neutralizes spreadsheet formula injection 0ms
+ ✓ tests/core.test.ts > tabular interchange > escapes Markdown table data 0ms
+ ✓ tests/core.test.ts > shared document history > coalesces typing but keeps modal edits separate across views 1ms
+ ✓ tests/core.test.ts > shared document history > invalidates redo only after a new edit 0ms
+ ✓ tests/archive.test.ts > safe document packages > previews without inflating then validates and inflates 5ms
+ ✓ tests/archive.test.ts > safe document packages > rejects ../secret.md 1ms
+ ✓ tests/archive.test.ts > safe document packages > rejects /secret.md 0ms
+ ✓ tests/archive.test.ts > safe document packages > rejects C:\secret.md 0ms
+ ✓ tests/archive.test.ts > safe document packages > rejects a/../../secret.md 0ms
+ ✓ tests/archive.test.ts > safe document packages > rejects executable payloads 0ms
+ ✓ tests/archive.test.ts > safe document packages > rejects names that collide on case-insensitive file systems 0ms
+ ✓ tests/archive.test.ts > safe document packages > detects corrupt data using CRC 0ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T13 binds authority to all revisions, context and effective time 7ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T14 applies only at the accepted time and keeps historical evidence IDs 3ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T15 denies absent, entity, unbound and stale endpoints 5ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T16 preserves direct history after expiry, revocation or lost evidence 6ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T17 quarantines two- and three-member cycles 8ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T18 reports forks and simultaneous contradictions without order bias 11ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T19 separates explicit conflicts from proposals and different test conditions 5ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T20 reports direct impacts once without altering the measurement or cascading 4ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T21 selects only trusted current records and resolved edges 5ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T22 forget requests plan only; removal hides payloads at every cut 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T13/T18 conflicting authority never selects a winner, even with matching event IDs in another namespace 3ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T16/T22 missing acceptance history never silently revives a previous decision 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T11/T19 disallows uncertain conditions and explicit opposition at acceptance 3ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T05/T07 guards unknown historical ordering and stale endpoints after a correction 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T23 validates strict versioned JSON, IDs, observations and custom predicates 3ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > blocks a trusted correction after supersession 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > blocks a trusted metadata after supersession 2ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > blocks a trusted revision after revoke only once the event is known 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > keeps the review gate across multiple revisions and an ordinary activation 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > does not restore a corrected decision when acceptance evidence is incomplete 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > allows a trusted correction of an active decision 0ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > preserves the original target and acceptance across historical cuts 2ms
+ ✓ tests/storage.test.ts > P004.1 storage > A05 reopens immutable records after rename 31ms
+ ✓ tests/storage.test.ts > A06 metadata catalog has no claims, evidence, indexes or relation tables 9ms
+ ✓ tests/storage.test.ts > A07 explicitly recovers lost catalog and pending registration without replacing missing memory 17ms
+ ✓ tests/storage.test.ts > A08 isolates equal names and IDs, including local catalogs and database identity 18ms
+ ✓ tests/storage.test.ts > A09 A10 stores multiple root permissions, never changes source directories 9ms
+ ✓ tests/mcp.test.ts > MCP server > lists only workspace Markdown files 35ms
+ ✓ tests/mcp.test.ts > MCP server > reads and searches documents 13ms
+ ✓ tests/mcp.test.ts > MCP server > keeps paths inside the workspace 11ms
+ ✓ tests/mcp.test.ts > MCP server > needs a fresh hash to change an existing file and keeps CRLF 26ms
+ ✓ tests/mcp.test.ts > MCP server > creates new files without overwriting 17ms
+ ✓ tests/storage.test.ts > A11 denies traversal, UNC, alternate streams, invalid roots, symlinks and journal redirects 32ms
+ ✓ tests/storage.test.ts > A12 A13 distinct sources with same hash, typed versions and stable locator after rebind 15ms
+ ✓ tests/storage.test.ts > A14 rejects malformed JSON, invalid claims, provenance and extra fields 9ms
+ ✓ tests/storage.test.ts > A15 preserves legacy, bound and unbound revision envelopes without inventing dates 10ms
+ ✓ tests/storage.test.ts > A16 rejects missing version, locator, logical endpoint or entity without partial writes 12ms
+ ✓ tests/storage.test.ts > A17 separates typed refs and requires both bindings on the correct knowledge endpoints 11ms
+ ✓ tests/storage.test.ts > A18 immutable type catalog, symmetric single rows and deterministic pages 10ms
+ ✓ tests/storage.test.ts > A19 rejects duplicate, self, gap, wrong kind, reversed time and competing successors 11ms
+ ✓ tests/storage.test.ts > A20 lifecycle v1 fixture preserves typed signals, binding, controls and forget references 14ms
+ ✓ tests/integrity.test.ts > A03 A04 isolates identical local workspaces and requires local references 62ms
+ ✓ tests/integrity.test.ts > A05 A11 atomic reopen, exact v1 history and order independent replay 23ms
+ ✓ tests/storage.test.ts > A21 two connections cannot both win the same generation or head 9ms
+ ✓ tests/storage.test.ts > A22 validation, SQL, cancellation and thrown mid-batch faults roll back all projections 11ms
+ ✓ tests/integrity.test.ts > A06 A07 A08 rejects stale generation, lost response retry, head fork, cancel and commit busy 200ms
+ ✓ tests/integrity.test.ts > A09 shared signal IDs and independent contradictory checks 13ms
+ ✓ tests/integrity.test.ts > A10 invalid reference, version, alias, authority, binding or tombstone rolls back 15ms
+ ✓ tests/integrity.test.ts > A12 reader holds one generation against concurrent SQL commit 9ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on DELETE FROM acceptance_bindings WHERE side='target' 12ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on DELETE FROM endpoints WHERE id='conflict' 14ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on DELETE FROM evidence WHERE id='next' 12ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on UPDATE revisions SET body='{}' WHERE id='old' 13ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on DELETE FROM controls 14ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on DELETE FROM signals WHERE family='observation' 13ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on DELETE FROM signals WHERE id='revoke-revoked' 12ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on UPDATE signals SET body='{}' WHERE family='observation' 13ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on UPDATE revisions SET previous='missing' WHERE previous IS NOT NULL 12ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on UPDATE types SET name='fake' WHERE builtin=1 12ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on UPDATE controls SET body='{}' 11ms
+ ✓ tests/integrity.test.ts > A13 A14 fail closed on DELETE FROM attestations 12ms
+ ✓ tests/storage.test.ts > A23 real subprocess death rolls back dirty pages and preserves committed history 233ms
+ ✓ tests/integrity.test.ts > A15 A16 migrate v1 with verified backup, rollback and legacy distrust 22ms
+ ✓ tests/integrity.test.ts > A15 A16 migrate v2 with verified backup, rollback and legacy distrust 19ms
+ ✓ tests/integrity.test.ts > A17 A18 offset, mixed precision, future signals and retroactive checks 25ms
+ ✓ tests/integrity.test.ts > A18 late checks alone cannot prove an earlier acceptance 18ms
+ ✓ tests/integrity.test.ts > A19 A20 rejects forged execution context, untrusted authority and missing provider 30ms
+ ✓ tests/integrity.test.ts > A20 A21 scope, conditions, permission, rejection and changed evidence veto 14ms
+ ✓ tests/integrity.test.ts > A22 A23 normal correction succeeds, revoke and supersession review survives metadata and activate 20ms
+ ✓ tests/integrity.test.ts > A24 cycle never chooses an unsafe winner 13ms
+ ✓ tests/integrity.test.ts > A24 fork never chooses an unsafe winner 12ms
+ ✓ tests/integrity.test.ts > A24 contradiction never chooses an unsafe winner 10ms
+ ✓ tests/integrity.test.ts > A25 A26 A27 pending privacy persists across reopen, aliases, versions, mixed evidence and equal hashes 31ms
+ ✓ tests/integrity.test.ts > A28 A29 A31 A32 A33 purge removes live canaries, blocks reentry and preserves originals and independent claims 40ms
+ ✓ tests/integrity.test.ts > A30 stale plan, precommit abort, actual process kill and retry retain pending block 163ms
+ ✓ tests/integrity.test.ts > A34 deterministic freshness and endpoint visibility 16ms
+ ✓ tests/integrity.test.ts > A35 work limit never returns partial context 76ms
+ ✓ tests/integrity.test.ts > A36 sealed projection validation is independent of a matching history checksum 15ms
+ ✓ tests/integrity.test.ts > A10 A14 A25 strict tombstone authority, duplicate rejection and missing ledger detection 14ms
+ ✓ tests/integrity.test.ts > A15 A16 cannot migrate ambiguous legacy forget, no data loss 15ms
+ ✓ tests/integrity.test.ts > A21 disabled root, missing evidence and untrusted activation cannot grant context 29ms
+ ✓ tests/integrity.test.ts > A24 unproven competing acceptance also vetoes the otherwise proven fork 13ms
+ ✓ tests/integrity.test.ts > A26 A31 rebind history and pending writes cannot bypass removal 14ms
+ ✓ tests/storage.test.ts > A24 real busy at COMMIT rolls back then permits a clean retry 191ms
+ ✓ tests/storage.test.ts > A25 verified pre-migration copy, abort before DDL, rollback and successful upgrade 16ms
+ ✓ tests/storage.test.ts > A26 future, foreign and corrupt files remain byte identical 561ms
+ ✓ tests/storage.test.ts > A27 refuses corrupt projections or invalid payload on raw lookup 10ms
+ ✓ tests/storage.test.ts > A28 parameter binding, redacted errors and narrow handles 7ms
+ ✓ tests/storage.test.ts > A30 raw reopening includes rejected history, no automatic context or forget result 9ms
+ ✓ tests/storage.test.ts > A16 requires explicit P001 entity subjects 8ms
+ ✓ tests/storage.test.ts > A27 refuses stale heads and inconsistent evidence locator projections 8ms
+ ✓ tests/storage.test.ts > A24 SQLite read-only fault never acknowledges a failed write 5ms
+ ✓ tests/storage.test.ts > A11 refuses replacement of a live managed path, even by a same-ID copy 6ms
+ ✓ tests/storage.test.ts > A25 automatically upgrades a registered v1 fixture and stops on a corrupt backup 13ms
+ ✓ tests/storage.test.ts > A21 prevents reentrant writes through a second local owner 7ms
+ ✓ tests/integrity.test.ts > A28 A29 removed conflict keeps independent endpoints in review 26ms
+ ✓ tests/integrity.test.ts > A28 A30 metadata review and real commit failure preserve the pending closure 195ms
+ ✓ tests/integrity.test.ts > A13 attested payload or registry drift cannot inherit trust UPDATE revisions SET body=json_set(body,'$.payload.claim','changed') WHERE id='a' 9ms
+ ✓ tests/integrity.test.ts > A13 attested payload or registry drift cannot inherit trust INSERT INTO locators VALUES('markdown','fake.md','s') 9ms
+ ✓ tests/integrity.test.ts > A13 attested payload or registry drift cannot inherit trust UPDATE types SET name='tampered' WHERE builtin=0 8ms
+
+ Test Files  10 passed (10)
+      Tests  194 passed (194)
+   Start at  03:07:50
+   Duration  1.70s (tests 72%, import 21%, transform 6%, worker 1%)

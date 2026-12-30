@@ -1,0 +1,74 @@
+
+> folio-markdown@1.0.0 test
+> vitest run tests/storage.test.ts tests/lifecycle.test.ts --reporter=verbose
+
+
+
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T01 preserves raw historical and rejected records 4ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T02 distinguishes rejected active and undated legacy 5ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T03 compares inclusive days and offset instants independently of local time 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T04 rejects invalid cuts and does not assume open starts or mixed precision 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T05 separates effective and learned time 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T06 retains correction, decision and measurement independently 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T07 rejects duplicate revisions, gaps, cycles and forks in either order 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T08 binds observations to exact revision and distinguishes access failures 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T09 preserves partial support and never promotes questions 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T10 never interprets archive or future observation as current or revocation 0ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T11 requires equal unambiguous scopes and revision-bound conditions 4ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T12 blocks proposed, unapproved, rejected and unsupported supersession 4ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T13 binds authority to all revisions, context and effective time 3ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T14 applies only at the accepted time and keeps historical evidence IDs 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T15 denies absent, entity, unbound and stale endpoints 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T16 preserves direct history after expiry, revocation or lost evidence 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T17 quarantines two- and three-member cycles 3ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T18 reports forks and simultaneous contradictions without order bias 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T19 separates explicit conflicts from proposals and different test conditions 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T20 reports direct impacts once without altering the measurement or cascading 2ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T21 selects only trusted current records and resolved edges 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T22 forget requests plan only; removal hides payloads at every cut 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T13/T18 conflicting authority never selects a winner, even with matching event IDs in another namespace 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T16/T22 missing acceptance history never silently revives a previous decision 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T11/T19 disallows uncertain conditions and explicit opposition at acceptance 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T05/T07 guards unknown historical ordering and stale endpoints after a correction 1ms
+ ✓ tests/lifecycle.test.ts > P003 lifecycle > T23 validates strict versioned JSON, IDs, observations and custom predicates 2ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > blocks a trusted correction after supersession 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > blocks a trusted metadata after supersession 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > blocks a trusted revision after revoke only once the event is known 0ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > keeps the review gate across multiple revisions and an ordinary activation 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > does not restore a corrected decision when acceptance evidence is incomplete 1ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > allows a trusted correction of an active decision 0ms
+ ✓ tests/lifecycle.test.ts > P003.1 revision lifecycle > preserves the original target and acceptance across historical cuts 1ms
+ ✓ tests/storage.test.ts > P004.1 storage > A05 reopens immutable records after rename 18ms
+ ✓ tests/storage.test.ts > A06 metadata catalog has no claims, evidence, indexes or relation tables 7ms
+ ✓ tests/storage.test.ts > A07 explicitly recovers lost catalog and pending registration without replacing missing memory 11ms
+ ✓ tests/storage.test.ts > A08 isolates equal names and IDs, including local catalogs and database identity 11ms
+ ✓ tests/storage.test.ts > A09 A10 stores multiple root permissions, never changes source directories 6ms
+ ✓ tests/storage.test.ts > A11 denies traversal, UNC, alternate streams, invalid roots, symlinks and journal redirects 7ms
+ ✓ tests/storage.test.ts > A12 A13 distinct sources with same hash, typed versions and stable locator after rebind 6ms
+ ✓ tests/storage.test.ts > A14 rejects malformed JSON, invalid claims, provenance and extra fields 6ms
+ ✓ tests/storage.test.ts > A15 preserves legacy, bound and unbound revision envelopes without inventing dates 6ms
+ ✓ tests/storage.test.ts > A16 rejects missing version, locator, logical endpoint or entity without partial writes 7ms
+ ✓ tests/storage.test.ts > A17 separates typed refs and requires both bindings on the correct knowledge endpoints 7ms
+ ✓ tests/storage.test.ts > A18 immutable type catalog, symmetric single rows and deterministic pages 6ms
+ ✓ tests/storage.test.ts > A19 rejects duplicate, self, gap, wrong kind, reversed time and competing successors 7ms
+ ✓ tests/storage.test.ts > A20 lifecycle v1 fixture preserves typed signals, binding, controls and forget references 10ms
+ ✓ tests/storage.test.ts > A21 two connections cannot both win the same generation or head 7ms
+ ✓ tests/storage.test.ts > A22 validation, SQL, cancellation and thrown mid-batch faults roll back all projections 7ms
+ ✓ tests/storage.test.ts > A23 real subprocess death rolls back dirty pages and preserves committed history 213ms
+ ✓ tests/storage.test.ts > A24 real busy at COMMIT rolls back then permits a clean retry 184ms
+ ✓ tests/storage.test.ts > A25 verified pre-migration copy, abort before DDL, rollback and successful upgrade 25ms
+ ✓ tests/storage.test.ts > A26 future, foreign and corrupt files remain byte identical 334ms
+ ✓ tests/storage.test.ts > A27 refuses corrupt projections or invalid payload on raw lookup 7ms
+ ✓ tests/storage.test.ts > A28 parameter binding, redacted errors and narrow handles 5ms
+ ✓ tests/storage.test.ts > A30 raw reopening includes rejected history, no automatic context or forget result 7ms
+ ✓ tests/storage.test.ts > A16 requires explicit P001 entity subjects 6ms
+ ✓ tests/storage.test.ts > A27 refuses stale heads and inconsistent evidence locator projections 6ms
+ ✓ tests/storage.test.ts > A24 SQLite read-only fault never acknowledges a failed write 4ms
+ ✓ tests/storage.test.ts > A11 refuses replacement of a live managed path, even by a same-ID copy 5ms
+ ✓ tests/storage.test.ts > A25 automatically upgrades a registered v1 fixture and stops on a corrupt backup 9ms
+ ✓ tests/storage.test.ts > A21 prevents reentrant writes through a second local owner 5ms
+
+ Test Files  2 passed (2)
+      Tests  63 passed (63)
+   Start at  14:57:52
+   Duration  1.05s (tests 90%, import 6%, transform 4%)

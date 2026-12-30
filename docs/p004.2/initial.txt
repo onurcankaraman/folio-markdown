@@ -1,0 +1,90 @@
+unit
+
+> folio-markdown@1.0.0 test
+> vitest run
+
+
+ RUN  v5.0.5 <workspace>
+
+
+ Test Files  9 passed (9)
+      Tests  150 passed (150)
+   Start at  02:56:35
+   Duration  1.19s (tests 62%, import 31%, transform 5%, worker 1%)
+
+
+build
+
+> folio-markdown@1.0.0 build
+> tsc --noEmit && vite build --logLevel warn && npm run build:main
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 1500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/MathDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/DiagramDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+
+> folio-markdown@1.0.0 build:main
+> tsc -p tsconfig.electron.json
+
+
+e2e
+
+> folio-markdown@1.0.0 test:e2e
+> npm run build && playwright test
+
+
+> folio-markdown@1.0.0 build
+> tsc --noEmit && vite build --logLevel warn && npm run build:main
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 1500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/MathDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/DiagramDialog.tsx is dynamically imported by src/components/BlockDialog.tsx but also statically imported by src/App.tsx, dynamic import will not move module into another chunk.
+
+
+> folio-markdown@1.0.0 build:main
+> tsc -p tsconfig.electron.json
+
+[WebServer] (node:12632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 21 tests using 3 workers
+
+(node:12635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12633) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12634) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/zoom.spec.ts:8:1 › paper zoom scales the complete sheet without reflow or changing text size settings (1.1s)
+  ✓   2 tests/e2e/desktop.spec.ts:7:1 › native desktop opens real files, saves atomically and rejects stale writes (1.7s)
+  ✓   3 tests/e2e/app.spec.ts:4:1 › opens, edits visually, and preserves unrelated Markdown source (1.6s)
+  ✓   4 tests/e2e/zoom.spec.ts:33:1 › trackpad pinch keeps the paper point under the pointer and native two-axis pan works (668ms)
+  ✓   6 tests/e2e/zoom.spec.ts:89:1 › fit follows viewport changes and zoom shortcuts have limits (689ms)
+  ✓   5 tests/e2e/app.spec.ts:21:1 › creates a table and a formula without syntax (1.0s)
+  ✓   7 tests/e2e/zoom.spec.ts:130:1 › zoomed visual editing preserves text and source mode disables paper controls (888ms)
+  ✓   8 tests/e2e/app.spec.ts:45:1 › all sixteen generated diagrams parse and render (979ms)
+  ✓   9 tests/e2e/app.spec.ts:73:1 › diagram workshop creates, modifies, and reopens a visual diagram (805ms)
+  ✓  10 tests/e2e/app.spec.ts:96:1 › unsafe HTML never runs and remote images do not load (639ms)
+  ✓  11 tests/e2e/app.spec.ts:112:1 › captures light and dark desktop layouts (790ms)
+  ✓  12 tests/e2e/app.spec.ts:131:1 › switches interface language without translating document content (526ms)
+  ✓  13 tests/e2e/app.spec.ts:143:1 › searches and replaces with a bounded worker (739ms)
+  ✓  14 tests/e2e/app.spec.ts:154:1 › undo survives switching between source and visual views (738ms)
+  ✓  15 tests/e2e/app.spec.ts:168:1 › exports actual document HTML with offline fonts and rendered diagram labels (867ms)
+  ✓  16 tests/e2e/app.spec.ts:191:1 › terminates pathological regex without blocking the app (968ms)
+  ✓  17 tests/e2e/app.spec.ts:207:1 › renders collapsible Markdown and edits its body visually (887ms)
+  ✓  18 tests/e2e/app.spec.ts:230:1 › previewing an external Mermaid dialect never drops its comments (803ms)
+  ✓  19 tests/e2e/app.spec.ts:252:1 › matrix controls and standalone formula exports work without network fonts (1.1s)
+  ✓  20 tests/e2e/app.spec.ts:312:1 › formula renderer intersection supports the documented structural inventory (1.3s)
+  ✓  21 tests/e2e/app.spec.ts:352:1 › settings import validates first and applies only after preview (638ms)
+
+  21 passed (15.5s)
